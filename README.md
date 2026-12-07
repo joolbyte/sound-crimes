@@ -24,7 +24,7 @@ npm run build
 
 `npm run dev` rebuilds source changes into `dist/`. Reload the unpacked extension in Chrome after rebuilding. Restart the watcher after changes under `public/`. `npm run typecheck` runs the TypeScript compiler without writing files. The original 16-pixel icon and all four PNG sizes can be regenerated with `python3 scripts/icons.py`.
 
-`src/media/` controls HTML media, `src/background/` owns capture and tab sessions, `src/audio/` contains the graph and AudioWorklets, and `src/popup/` contains the interface, visualizer and presets. Set `homepage_url` in `public/manifest.json` to the repository's GitHub URL once it exists to display the footer link.
+`src/media/` controls HTML media, `src/background/` owns capture and tab sessions, `src/audio/` contains the graph and AudioWorklets, and `src/popup/` contains the interface, visualizer and presets. [GitHub repository](https://github.com/joolbyte/sound-crimes)
 
 ## Audio design
 

@@ -3,6 +3,7 @@
   "name": "Sound Crimes",
   "version": "0.1.0",
   "description": "Independent speed, pitch, and cathedral reverb for the tab you choose.",
+  "homepage_url": "https://github.com/joolbyte/sound-crimes",
   "minimum_chrome_version": "116",
   "permissions": ["activeTab", "scripting", "storage", "tabCapture", "offscreen"],
   "background": { "service_worker": "background.js", "type": "module" },
