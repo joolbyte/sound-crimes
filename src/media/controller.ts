@@ -13,6 +13,7 @@ if (!controllerWindow[KEY]) {
   let outcome: MediaState = "waiting";
   let timer: ReturnType<typeof setInterval> | undefined;
   let refresh: ReturnType<typeof setTimeout> | undefined;
+  let nextShadowScan = 0;
   let rootEvents = new AbortController();
 
   // Compare tags: same-origin iframe nodes have a different constructor realm.
@@ -106,8 +107,10 @@ if (!controllerWindow[KEY]) {
 
   function scan(probe = false) {
     const found = new Set<HTMLMediaElement>();
-    inspectRoot(document, probe, found);
-    if (!found.size && !players.size && !probe) inspectRoot(document, true, found);
+    const now = performance.now();
+    const deep = probe || now >= nextShadowScan;
+    if (deep) nextShadowScan = now + 5000;
+    inspectRoot(document, deep, found);
     for (const [media, player] of players) {
       if (!media.isConnected || !media.ownerDocument.defaultView) {
         restore(media, player);
@@ -157,6 +160,7 @@ if (!controllerWindow[KEY]) {
     clearInterval(timer);
     clearTimeout(refresh);
     timer = undefined;
+    nextShadowScan = 0;
     rootEvents.abort();
     for (const [media, player] of players) {
       restore(media, player);

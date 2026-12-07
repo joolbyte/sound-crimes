@@ -5,6 +5,11 @@ https://github.com/Signalsmith-Audio/signalsmith-stretch
 Sound Crimes uses the unmodified upstream DSP compiled to WebAssembly, with
 its own AudioWorklet wrapper and parameter smoothing.
 
+Signalsmith Linear (FFT dependency in Signalsmith Stretch)
+Copyright (c) 2025 Signalsmith Audio. MIT.
+The full notice is included at audio/LICENSE-signalsmith-linear.txt.
+https://github.com/Signalsmith-Audio/linear
+
 York Minster stereo impulse response
 Damian T. Murphy, Audiolab, University of York, OpenAIR.
 Creative Commons Attribution 4.0 International.

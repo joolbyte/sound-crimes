@@ -24,7 +24,7 @@ const dsp = {
 };
 
 const base = { configFile: false, publicDir: false, base: "./",
-  build: { outDir, emptyOutDir: false, target: "chrome116",
+  build: { outDir, emptyOutDir: false, target: "chrome116", modulePreload: { polyfill: false },
     watch: watch ? {} : null, minify: !watch } };
 
 await build({
