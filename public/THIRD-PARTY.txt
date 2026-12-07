@@ -1,0 +1,16 @@
+Signalsmith Stretch 1.3.2
+Copyright (c) 2022 Geraint Luff / Signalsmith Audio Ltd.
+MIT. The full notice is included at audio/LICENSE-signalsmith.txt.
+https://github.com/Signalsmith-Audio/signalsmith-stretch
+Sound Crimes uses the unmodified upstream DSP compiled to WebAssembly, with
+its own AudioWorklet wrapper and parameter smoothing.
+
+York Minster stereo impulse response
+Damian T. Murphy, Audiolab, University of York, OpenAIR.
+Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+https://www.openair.hosted.york.ac.uk/?page_id=797
+https://webfiles.york.ac.uk/OPENAIR/IRs/york-minster/stereo/minster1_000_ortf_48k.wav
+Source: 48 kHz, 24-bit, two-channel Neumann ORTF pair. Edits by Sound Crimes:
+removed the first 90 ms (direct arrival and immediate energy), kept the
+following seven seconds, and applied an 8 ms fade-in and 350 ms fade-out.
