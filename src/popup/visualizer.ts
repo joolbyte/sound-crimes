@@ -13,6 +13,7 @@ export class Visualizer {
   constructor(private readonly canvas: HTMLCanvasElement, private readonly button: HTMLButtonElement) {
     this.context = canvas.getContext("2d", { alpha: false })!;
     this.background();
+    button.setAttribute("aria-label", "Switch to waveform");
     button.addEventListener("click", () => {
       this.mode = this.mode === "spectrum" ? "waveform" : "spectrum";
       button.textContent = this.mode === "spectrum" ? "Spectrum" : "Waveform";

@@ -90,6 +90,7 @@ function showSettings() {
 
 function flush() {
   clearTimeout(inputTimer);
+  inputTimer = undefined;
   if (upload || !pending) return upload;
   upload = (async () => {
     while (pending) {
@@ -108,9 +109,8 @@ function changeSettings(next: Settings, immediate = false) {
   settings = normalizeSettings(next);
   pending = settings;
   showSettings();
-  clearTimeout(inputTimer);
   if (immediate) void flush();
-  else inputTimer = setTimeout(() => void flush(), 48);
+  else inputTimer ??= setTimeout(() => void flush(), 40);
 }
 
 function showPresets(custom: Preset[], selected = "") {
@@ -129,7 +129,7 @@ function showPresets(custom: Preset[], selected = "") {
 for (const [key, slider] of Object.entries(sliders) as [keyof Settings, HTMLInputElement][]) {
   slider.addEventListener("input", () => {
     select.value = "";
-    changeSettings({ ...settings, [key]: slider.valueAsNumber }, upload === undefined && inputTimer === undefined);
+    changeSettings({ ...settings, [key]: slider.valueAsNumber });
   });
   slider.addEventListener("change", () => void flush());
 }
@@ -191,7 +191,11 @@ chrome.storage.session.onChanged.addListener(changes => {
   showState();
 });
 
-window.addEventListener("pagehide", () => { void flush(); visualizer.stop(); }, { once: true });
+window.addEventListener("pagehide", () => {
+  if (pending) void request("settings", pending).catch(() => {});
+  pending = undefined;
+  visualizer.stop();
+}, { once: true });
 void (async () => {
   try {
     const [tabs, custom] = await Promise.all([
